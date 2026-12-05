@@ -1,0 +1,45 @@
+# Keeps the live demo database (Neon) in step with the code:
+# - after a push that changes the schema or the demo data: apply migrations, add missing data
+# - every night: reset the demo data, so visitors always find the same starting point
+# - by hand (Actions tab): migrate, and optionally reset
+name: Demo database
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/alembic/**", "backend/app/models.py", "backend/app/seed.py", "backend/app/data/**"]
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: Drop the demo data and seed it again
+        type: boolean
+        default: false
+
+concurrency: demo-database
+
+jobs:
+  migrate:
+    name: Migrate and seed
+    runs-on: ubuntu-latest
+    if: github.repository == 'vladimirmilivojevic-creator/patch-advisor-agent'
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      PYDANTIC_AI_NO_BANNER: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the secret
+        run: test -n "$DATABASE_URL" || { echo "Add the DATABASE_URL repository secret first"; exit 1; }
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --locked --no-dev
+      - name: Apply migrations
+        run: uv run alembic upgrade head
+      - name: Seed with two example runs (reset at night or when asked)
+        run: uv run python -m app.seed --with-runs ${{ (github.event_name == 'schedule' || inputs.reset) && '--reset' || '' }}

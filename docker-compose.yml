@@ -1,0 +1,46 @@
+# Full stack locally: PostgreSQL, FastAPI, Next.js and Jaeger for the agent traces.
+#   docker compose up --build
+# App: http://localhost:3000   API docs: http://localhost:8000/docs   Traces: http://localhost:16686
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: patch
+      POSTGRES_PASSWORD: patch
+      POSTGRES_DB: patch
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U patch"]
+      interval: 3s
+      retries: 20
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports: ["16686:16686"] # UI; the API sends spans over OTLP/HTTP on 4318 inside the network
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://patch:patch@db:5432/patch
+      JWT_SECRET: ${JWT_SECRET:-local-docker-secret}
+      CORS_ORIGINS: http://localhost:3000
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      # Optional: allow live model calls for feeds without a recording
+      LIVE_MODELS: ${LIVE_MODELS:-false}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      jaeger: { condition: service_started }
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
