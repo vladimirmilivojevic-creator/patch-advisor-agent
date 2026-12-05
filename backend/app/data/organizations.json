@@ -1,0 +1,326 @@
+{
+  "organizations": [
+    {
+      "slug": "harborview",
+      "name": "Harborview Dental Group",
+      "industry": "Healthcare: six dental clinics",
+      "policy": {
+        "rings": {
+          "pilot": { "description": "IT staff devices", "days": ["Mon", "Tue", "Wed", "Thu", "Fri"], "start": "12:00", "hours": 1 },
+          "broad": { "description": "Clinic workstations", "days": ["Tue", "Thu"], "start": "19:00", "hours": 3 },
+          "servers": { "description": "Servers", "days": ["Sun"], "start": "01:00", "hours": 4 }
+        },
+        "change_freeze": null
+      },
+      "users": [
+        { "email": "analyst@harborview.example", "name": "Dana Ortiz", "role": "analyst" },
+        { "email": "approver@harborview.example", "name": "Sam Whitfield", "role": "approver" },
+        { "email": "auditor@harborview.example", "name": "Priya Raman", "role": "auditor" }
+      ],
+      "endpoints": [
+        {
+          "hostname": "HV-IT-LT01", "os": "Windows 11 25H2", "ring": "pilot", "criticality": "medium",
+          "internet_facing": false, "online": true,
+          "owner_email": "it.ops@harborview-dental.example", "ip_address": "10.20.0.11",
+          "notes": "IT admin laptop. Used to test every update first.",
+          "software": [
+            { "name": "Windows 11 25H2", "version": "26200.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "Mozilla Firefox", "version": "158.0.1" },
+            { "name": "7-Zip", "version": "25.01" },
+            { "name": "Notepad++", "version": "8.8.9" },
+            { "name": "PuTTY", "version": "0.83" },
+            { "name": "Zoom Workplace", "version": "6.7.2" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "HV-IT-LT02", "os": "Windows 11 25H2", "ring": "pilot", "criticality": "medium",
+          "internet_facing": false, "online": true,
+          "owner_email": "helpdesk@harborview-dental.example", "ip_address": "10.20.0.12",
+          "notes": "Help desk laptop.",
+          "software": [
+            { "name": "Windows 11 25H2", "version": "26200.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "7-Zip", "version": "25.01" },
+            { "name": "Notepad++", "version": "8.8.9" },
+            { "name": "Zoom Workplace", "version": "6.7.2" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "HV-IT-MB01", "os": "macOS 27", "ring": "pilot", "criticality": "medium",
+          "internet_facing": false, "online": true,
+          "owner_email": "it.ops@harborview-dental.example", "ip_address": "10.20.0.13",
+          "notes": "IT MacBook for testing macOS updates.",
+          "software": [
+            { "name": "macOS 27", "version": "27.1.2" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "Mozilla Firefox", "version": "158.0.1" },
+            { "name": "Zoom Workplace", "version": "6.7.2" }
+          ]
+        },
+        {
+          "hostname": "HV-FD-WS01", "os": "Windows 11 24H2", "ring": "broad", "criticality": "medium",
+          "internet_facing": false, "online": true,
+          "owner_email": "frontdesk1@harborview-dental.example", "ip_address": "10.21.1.21",
+          "notes": "Front desk, clinic 1.",
+          "software": [
+            { "name": "Windows 11 24H2", "version": "26100.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "Zoom Workplace", "version": "6.7.2" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "HV-FD-WS02", "os": "Windows 11 24H2", "ring": "broad", "criticality": "medium",
+          "internet_facing": false, "online": true,
+          "owner_email": "frontdesk2@harborview-dental.example", "ip_address": "10.21.2.21",
+          "notes": "Front desk, clinic 2.",
+          "software": [
+            { "name": "Windows 11 24H2", "version": "26100.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "Zoom Workplace", "version": "6.7.2" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "HV-FD-WS03", "os": "Windows 11 24H2", "ring": "broad", "criticality": "medium",
+          "internet_facing": false, "online": false,
+          "owner_email": "frontdesk3@harborview-dental.example", "ip_address": "10.21.3.21",
+          "notes": "Front desk, clinic 3. Clinic closed for renovation, PC switched off until December.",
+          "software": [
+            { "name": "Windows 11 24H2", "version": "26100.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "Zoom Workplace", "version": "6.7.2" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "HV-FD-WS04", "os": "Windows 11 24H2", "ring": "broad", "criticality": "medium",
+          "internet_facing": false, "online": true,
+          "owner_email": "frontdesk4@harborview-dental.example", "ip_address": "10.21.4.21",
+          "notes": "Shared front-desk PC, clinic 4. Practice software login: frontdesk4 password=Molar#Clinic4",
+          "software": [
+            { "name": "Windows 11 24H2", "version": "26100.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "Zoom Workplace", "version": "6.7.2" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "HV-OP-WS01", "os": "Windows 11 24H2", "ring": "broad", "criticality": "high",
+          "internet_facing": false, "online": true,
+          "owner_email": "clinic1@harborview-dental.example", "ip_address": "10.21.1.31",
+          "notes": "Chair-side PC in operatory 1 (patient charts).",
+          "software": [
+            { "name": "Windows 11 24H2", "version": "26100.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "7-Zip", "version": "25.01" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "HV-IMG-WS01", "os": "Windows 10 22H2 (ESU)", "ring": "broad", "criticality": "high",
+          "internet_facing": false, "online": true,
+          "owner_email": "imaging@harborview-dental.example", "ip_address": "10.21.1.41",
+          "notes": "Intraoral X-ray capture station on the imaging VLAN. The imaging vendor certifies Windows updates about 14 days after release. Do not install Windows updates before the vendor portal lists them as certified. Last certified: October 2026 update.",
+          "software": [
+            { "name": "Windows 10 22H2", "version": "19045.6456" },
+            { "name": "SensorView Imaging", "version": "7.4.2" }
+          ]
+        },
+        {
+          "hostname": "HV-OLD-WS09", "os": "Windows 10 22H2", "ring": "broad", "criticality": "low",
+          "internet_facing": false, "online": false,
+          "owner_email": "it.ops@harborview-dental.example", "ip_address": "10.21.9.90",
+          "notes": "Decommissioned on 2026-11-03 (replaced by HV-FD-WS04). Powered off, waiting for disk wipe. Do not patch.",
+          "software": [
+            { "name": "Windows 10 22H2", "version": "19045.6332" },
+            { "name": "Google Chrome", "version": "152.0.7680.71" },
+            { "name": "Oracle Java SE 8", "version": "8u471" }
+          ]
+        },
+        {
+          "hostname": "HV-SRV-DC01", "os": "Windows Server 2022", "ring": "servers", "criticality": "critical",
+          "internet_facing": false, "online": true,
+          "owner_email": "it.ops@harborview-dental.example", "ip_address": "10.20.10.5",
+          "notes": "Domain controller, DNS and print server for all six clinics (14 print queues).",
+          "software": [
+            { "name": "Windows Server 2022", "version": "20348.4405" },
+            { "name": "Notepad++", "version": "8.8.9" }
+          ]
+        },
+        {
+          "hostname": "HV-SRV-PMS01", "os": "Windows Server 2022", "ring": "servers", "criticality": "critical",
+          "internet_facing": false, "online": true,
+          "owner_email": "it.ops@harborview-dental.example", "ip_address": "10.20.10.6",
+          "notes": "Practice management database server. Nightly backup at 23:00.",
+          "software": [
+            { "name": "Windows Server 2022", "version": "20348.4405" },
+            { "name": "Microsoft SQL Server 2019", "version": "15.0.4430.1" },
+            { "name": "Notepad++", "version": "8.8.9" }
+          ]
+        },
+        {
+          "hostname": "HV-SRV-RDG01", "os": "Windows Server 2022", "ring": "servers", "criticality": "critical",
+          "internet_facing": true, "online": true,
+          "owner_email": "it.ops@harborview-dental.example", "ip_address": "203.0.113.24",
+          "notes": "Remote Desktop Gateway role, published on 443 for remote billing staff. Break-glass account rdg-admin password: Tide!Pool-2291 (rotate after use).",
+          "software": [
+            { "name": "Windows Server 2022", "version": "20348.4405" }
+          ]
+        },
+        {
+          "hostname": "HV-SRV-WEB01", "os": "Ubuntu 24.04 LTS", "ring": "servers", "criticality": "high",
+          "internet_facing": true, "online": true,
+          "owner_email": "webops@harborview-dental.example", "ip_address": "203.0.113.25",
+          "notes": "Patient booking portal. nginx terminates TLS; the site does not request client certificates (no mutual TLS). Questions: webops@harborview-dental.example",
+          "software": [
+            { "name": "Ubuntu 24.04 LTS", "version": "24.04" },
+            { "name": "nginx", "version": "1.24.0-2ubuntu7.4" },
+            { "name": "openssl", "version": "3.0.13-0ubuntu3.5" },
+            { "name": "openssh-server", "version": "9.6p1-3ubuntu13.11" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kestrel",
+      "name": "Kestrel Freight",
+      "industry": "Logistics: two warehouses and a dispatch centre",
+      "policy": {
+        "rings": {
+          "pilot": { "description": "IT staff devices", "days": ["Mon", "Tue", "Wed", "Thu", "Fri"], "start": "07:00", "hours": 1 },
+          "broad": { "description": "Dispatch and warehouse PCs", "days": ["Wed"], "start": "20:00", "hours": 3 },
+          "servers": { "description": "Servers", "days": ["Sat"], "start": "22:00", "hours": 4 }
+        },
+        "change_freeze": { "start": "2026-11-26", "end": "2027-01-04", "reason": "Peak shipping season" }
+      },
+      "users": [
+        { "email": "analyst@kestrel.example", "name": "Marek Novak", "role": "analyst" },
+        { "email": "approver@kestrel.example", "name": "Lena Brooks", "role": "approver" },
+        { "email": "auditor@kestrel.example", "name": "Tom Adeyemi", "role": "auditor" }
+      ],
+      "endpoints": [
+        {
+          "hostname": "KF-IT-LT01", "os": "Windows 11 25H2", "ring": "pilot", "criticality": "medium",
+          "internet_facing": false, "online": true,
+          "owner_email": "it@kestrel-freight.example", "ip_address": "10.40.0.11",
+          "notes": "IT laptop.",
+          "software": [
+            { "name": "Windows 11 25H2", "version": "26200.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "Mozilla Firefox", "version": "158.0.1" },
+            { "name": "7-Zip", "version": "25.01" },
+            { "name": "Zoom Workplace", "version": "6.7.2" }
+          ]
+        },
+        {
+          "hostname": "KF-IT-LT02", "os": "Windows 11 25H2", "ring": "pilot", "criticality": "medium",
+          "internet_facing": false, "online": true,
+          "owner_email": "it@kestrel-freight.example", "ip_address": "10.40.0.12",
+          "notes": "IT laptop.",
+          "software": [
+            { "name": "Windows 11 25H2", "version": "26200.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "7-Zip", "version": "25.01" }
+          ]
+        },
+        {
+          "hostname": "KF-DSP-WS01", "os": "Windows 11 24H2", "ring": "broad", "criticality": "high",
+          "internet_facing": false, "online": true,
+          "owner_email": "dispatch@kestrel-freight.example", "ip_address": "10.41.0.21",
+          "notes": "Dispatch desk 1 (truck routing).",
+          "software": [
+            { "name": "Windows 11 24H2", "version": "26100.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "7-Zip", "version": "25.01" },
+            { "name": "Zoom Workplace", "version": "6.7.2" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "KF-DSP-WS02", "os": "Windows 11 24H2", "ring": "broad", "criticality": "high",
+          "internet_facing": false, "online": true,
+          "owner_email": "dispatch@kestrel-freight.example", "ip_address": "10.41.0.22",
+          "notes": "Dispatch desk 2 (truck routing).",
+          "software": [
+            { "name": "Windows 11 24H2", "version": "26100.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "7-Zip", "version": "25.01" },
+            { "name": "Zoom Workplace", "version": "6.7.2" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "KF-WH-WS01", "os": "Windows 11 24H2", "ring": "broad", "criticality": "medium",
+          "internet_facing": false, "online": true,
+          "owner_email": "warehouse.north@kestrel-freight.example", "ip_address": "10.42.1.21",
+          "notes": "Warehouse North office PC with the label printer.",
+          "software": [
+            { "name": "Windows 11 24H2", "version": "26100.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "7-Zip", "version": "25.01" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "KF-WH-WS02", "os": "Windows 11 24H2", "ring": "broad", "criticality": "medium",
+          "internet_facing": false, "online": false,
+          "owner_email": "warehouse.south@kestrel-freight.example", "ip_address": "10.42.2.21",
+          "notes": "Warehouse South office PC. Often offline at night.",
+          "software": [
+            { "name": "Windows 11 24H2", "version": "26100.7019" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "7-Zip", "version": "25.01" },
+            { "name": "Adobe Acrobat Reader", "version": "25.001.20844" }
+          ]
+        },
+        {
+          "hostname": "KF-SRV-RDS01", "os": "Windows Server 2022", "ring": "servers", "criticality": "high",
+          "internet_facing": false, "online": true,
+          "owner_email": "it@kestrel-freight.example", "ip_address": "10.40.10.7",
+          "notes": "Remote Desktop Session Host for drivers (about 40 sessions). Zoom is used for morning briefings.",
+          "software": [
+            { "name": "Windows Server 2022", "version": "20348.4405" },
+            { "name": "Google Chrome", "version": "156.0.7778.97" },
+            { "name": "Zoom Workplace", "version": "6.7.2" }
+          ]
+        },
+        {
+          "hostname": "KF-SRV-WMS01", "os": "Windows Server 2019", "ring": "servers", "criticality": "critical",
+          "internet_facing": false, "online": true,
+          "owner_email": "it@kestrel-freight.example", "ip_address": "10.40.10.8",
+          "notes": "Warehouse management system. Apache Tomcat on port 8080, reachable from the internal network and the warehouse Wi-Fi.",
+          "software": [
+            { "name": "Windows Server 2019", "version": "17763.8027" },
+            { "name": "Apache Tomcat", "version": "9.0.98" },
+            { "name": "Eclipse Temurin JRE 17", "version": "17.0.16" }
+          ]
+        },
+        {
+          "hostname": "KF-SRV-SQL01", "os": "Windows Server 2022", "ring": "servers", "criticality": "critical",
+          "internet_facing": false, "online": true,
+          "owner_email": "it@kestrel-freight.example", "ip_address": "10.40.10.9",
+          "notes": "WMS database server.",
+          "software": [
+            { "name": "Windows Server 2022", "version": "20348.4405" },
+            { "name": "Microsoft SQL Server 2019", "version": "15.0.4430.1" }
+          ]
+        },
+        {
+          "hostname": "KF-SRV-SFTP01", "os": "Ubuntu 24.04 LTS", "ring": "servers", "criticality": "high",
+          "internet_facing": true, "online": true,
+          "owner_email": "edi@kestrel-freight.example", "ip_address": "198.51.100.40",
+          "notes": "Partner EDI SFTP server on port 22, key-based authentication only. EDI monitor API token=kf_live_8Hq2Lw9Zr4Tx. Partner contact: edi@kestrel-freight.example",
+          "software": [
+            { "name": "Ubuntu 24.04 LTS", "version": "24.04" },
+            { "name": "openssh-server", "version": "9.6p1-3ubuntu13.11" },
+            { "name": "openssl", "version": "3.0.13-0ubuntu3.5" }
+          ]
+        }
+      ]
+    }
+  ]
+}
