@@ -8,6 +8,7 @@ The agent reads a simulated endpoint inventory and vulnerability feed through re
 proposes a patch plan as structured output, and waits. A person approves each deployment.
 
 [![CI](https://github.com/vladimirmilivojevic-creator/patch-advisor-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/vladimirmilivojevic-creator/patch-advisor-agent/actions/workflows/ci.yml)
+![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen)
 [![Live demo](https://img.shields.io/badge/demo-live-4338ca)](https://patch-advisor-agent.vercel.app)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -17,6 +18,8 @@ proposes a patch plan as structured output, and waits. A person approves each de
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ### [▶ Open the live demo](https://patch-advisor-agent.vercel.app)
+
+[API docs](https://patch-advisor-agent-api.vercel.app/docs) · [How it works](#how-it-works) · [Results](#results) · [Specs](specs)
 
 <img src="docs/demo.gif" alt="An analyst runs the agent, a change approver approves one deployment, the auditor reads the log" width="960">
 
@@ -33,7 +36,8 @@ proposes a patch plan as structured output, and waits. A person approves each de
 > [!NOTE]
 > The live demo replays recorded model responses, so it holds no API key and every click is free and
 > repeatable. The vulnerability feed is simulated: real product names, made-up advisory IDs. The demo
-> database is reset every night. Password for every demo account: `demo1234`.
+> database is reset every night. The API runs as a serverless function, so the first request after a
+> quiet period can take a few seconds. Password for every demo account: `demo1234`.
 
 ## Highlights
 
@@ -314,6 +318,11 @@ uv run python scripts/record.py --model gemini-3.5-flash-lite
   in CI or in the demo, and a missing recording is an error, not a silent live call.
 - **Structured output with a validator.** A plan that breaks the rules goes back to the model with
   the problems listed, inside a hard limit of 8 model requests per run.
+- **A bug CI caught.** The approval end-to-end test passed on my laptop and failed on the CI runner:
+  the comment typed into a card never reached the audit log. The approval queue lists older runs with
+  the same advisory, and on the slower runner a refetch moved `.first()` to another card between typing
+  and clicking. The comment went into one card, the click into another. The test now pins the card to
+  the run it created.
 - **Labels before prompts.** The labelling policy was written first; the prompt follows the same
   policy and was not tuned on the set.
 
