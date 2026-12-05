@@ -26,11 +26,15 @@ test("the approver approves a deployment and the auditor sees deploy_patch in th
   await page.getByTestId("scenario-hv-chrome-kev").click();
   await page.getByRole("button", { name: "Run agent" }).click();
   await expect(page.getByTestId("action-SIM-2026-1001")).toContainText("Waiting for approval");
+  const runId = page.url().match(/\/runs\/(\d+)$/)?.[1];
+  expect(runId).toBeTruthy();
 
   await switchRole(page, /Change approver/);
   await expect(page.getByTestId("current-user")).toContainText("Sam Whitfield");
   await page.getByRole("link", { name: /Approvals/ }).click();
-  const card = page.getByTestId("action-SIM-2026-1001").first();
+  // Older runs wait for approval too: pin the card to this run, or a refetch can move it under the cursor.
+  const card = page.getByTestId(`approval-run-${runId}`).getByTestId("action-SIM-2026-1001");
+  await expect(card).toBeVisible();
   await card.getByPlaceholder("Comment for the audit log (optional)").fill("Exploited in the wild, go");
   await card.getByRole("button", { name: "Approve & deploy" }).click();
 

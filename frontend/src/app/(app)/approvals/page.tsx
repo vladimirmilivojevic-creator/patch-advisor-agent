@@ -44,7 +44,7 @@ export default function ApprovalsPage() {
       )}
       <div className="space-y-8">
         {data?.map((run) => (
-          <section key={run.id}>
+          <section key={run.id} data-testid={`approval-run-${run.id}`}>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <Link href={`/runs/${run.id}`} className="font-medium text-indigo-700 hover:underline">
                 Run #{run.id}
