@@ -1,0 +1,57 @@
+[project]
+name = "patch-advisor-agent-api"
+version = "1.0.0"
+description = "Least-privilege LLM agent that proposes patch plans; deployments need human approval."
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "bcrypt>=5.1.0",
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-sdk>=1.46.1",
+    "pydantic-ai-slim[google,openai]>=2.79.0",
+    "pydantic-settings>=2.16.4",
+    "pyjwt>=2.15.1",
+    "python-multipart>=0.0.34",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=app --cov-report=term-missing --cov-fail-under=85"
+markers = ["ac(id): acceptance criterion from specs/ that this test covers"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore:Using `httpx` with `starlette.testclient`"]
+
+[tool.coverage.run]
+concurrency = ["greenlet", "thread"]  # SQLAlchemy async runs on greenlets
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM108"]  # a plain if/else often reads better than a ternary
+
+[tool.pyright]
+include = ["app", "scripts"]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+
+# Vercel runs the API as one Python function; this tells it where the ASGI app lives.
+[tool.vercel]
+entrypoint = "app.main:app"
